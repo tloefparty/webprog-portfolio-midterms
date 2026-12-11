@@ -18,22 +18,18 @@ interface CommitEntry {
   url: string;
 }
 
-interface GitHubPushEvent {
-  id: string;
-  type: string;
-  created_at: string;
-  repo: {
-    name: string;
-  };
-  payload: {
-    commits?: Array<{
-      sha: string;
-      message: string;
-    }>;
+interface GitHubRepoCommit {
+  sha: string;
+  html_url: string;
+  commit: {
+    message: string;
+    author: {
+      date: string;
+    };
   };
 }
 
-const CACHE_KEY = `gh-portfolio-cache-${profile.githubUser}`;
+const CACHE_KEY = `gh-portfolio-cache-v2-${profile.githubUser}`;
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
 export default function GithubRepos() {
@@ -62,19 +58,14 @@ export default function GithubRepos() {
         // Ignore storage read errors
       }
 
-      // 2. Fetch fresh data from GitHub API
       try {
         const headers = { Accept: 'application/vnd.github+json' };
-        const [reposRes, eventsRes] = await Promise.all([
-          fetch(
-            `https://api.github.com/users/${profile.githubUser}/repos?sort=updated&per_page=6`,
-            { signal: controller.signal, headers }
-          ),
-          fetch(
-            `https://api.github.com/users/${profile.githubUser}/events/public?per_page=30`,
-            { signal: controller.signal, headers }
-          ),
-        ]);
+
+        // 2. Fetch 6 most recently updated public repos
+        const reposRes = await fetch(
+          `https://api.github.com/users/${profile.githubUser}/repos?sort=updated&per_page=6`,
+          { signal: controller.signal, headers }
+        );
 
         if (reposRes.status === 403) {
           throw new Error('GitHub API rate limit reached (403). Try again in a few minutes.');
@@ -86,39 +77,54 @@ export default function GithubRepos() {
         const repoData: Repo[] = await reposRes.json();
         setRepos(repoData);
 
-        let extractedCommits: CommitEntry[] = [];
-        if (eventsRes.ok) {
-          const eventsData: GitHubPushEvent[] = await eventsRes.json();
+        // 3. Fetch latest commits directly from the top 3 updated repos
+        const topRepos = repoData.slice(0, 3);
+        const commitResponses = await Promise.all(
+          topRepos.map((repo) =>
+            fetch(
+              `https://api.github.com/repos/${profile.githubUser}/${repo.name}/commits?per_page=3`,
+              { signal: controller.signal, headers }
+            ).then((res) => (res.ok ? res.json() : []))
+          )
+        );
 
-          for (const event of eventsData) {
-            if (event.type === 'PushEvent' && event.payload.commits) {
-              for (const commit of event.payload.commits) {
-                extractedCommits.push({
-                  sha: commit.sha.slice(0, 7),
-                  repoName: event.repo.name.replace(`${profile.githubUser}/`, ''),
-                  message: commit.message.split('\n')[0],
-                  date: new Date(event.created_at).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  }),
-                  url: `https://github.com/${event.repo.name}/commit/${commit.sha}`,
-                });
-                if (extractedCommits.length >= 6) break;
-              }
-            }
-            if (extractedCommits.length >= 6) break;
+        const allCommits: Array<CommitEntry & { rawTime: number }> = [];
+
+        commitResponses.forEach((repoCommits: GitHubRepoCommit[], idx) => {
+          const repoName = topRepos[idx].name;
+          if (!Array.isArray(repoCommits)) return;
+
+          for (const item of repoCommits) {
+            const isoDate = item.commit.author.date;
+            allCommits.push({
+              sha: item.sha.slice(0, 7),
+              repoName,
+              message: item.commit.message.split('\n')[0],
+              date: new Date(isoDate).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              }),
+              url: item.html_url,
+              rawTime: new Date(isoDate).getTime(),
+            });
           }
-          setCommits(extractedCommits);
-        }
+        });
 
-        // Save successful response to cache
+        // Sort newest commits first and keep top 6
+        const sortedCommits: CommitEntry[] = allCommits
+          .sort((a, b) => b.rawTime - a.rawTime)
+          .slice(0, 6)
+          .map(({ rawTime, ...rest }) => rest);
+
+        setCommits(sortedCommits);
+
         localStorage.setItem(
           CACHE_KEY,
           JSON.stringify({
             timestamp: Date.now(),
             repos: repoData,
-            commits: extractedCommits,
+            commits: sortedCommits,
           })
         );
       } catch (err) {
@@ -144,7 +150,7 @@ export default function GithubRepos() {
           <div className="mt-4 rounded-lg border border-line bg-card p-4 text-sm text-muted">
             <p className="text-red-500 font-medium">{error}</p>
             <p className="mt-1">
-              You can still view all repositories directly at{' '}
+              View all repositories directly at{' '}
               <a
                 href={`https://github.com/${profile.githubUser}?tab=repositories`}
                 target="_blank"
@@ -183,7 +189,7 @@ export default function GithubRepos() {
         )}
       </div>
 
-      {/* 2. GitHub Contribution Activity Graph (Unaffected by API rate limits) */}
+      {/* 2. GitHub Contribution Activity Graph */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="font-pixel text-xl">Contribution Graph</h3>
@@ -200,7 +206,7 @@ export default function GithubRepos() {
 
         <div className="rounded-lg border border-line bg-card p-4 overflow-x-auto">
           <img
-            src={`https://ghchart.rshah.org/52525b/${profile.githubUser}`}
+            src={`https://ghchart.rshah.org/f43f8e/${profile.githubUser}`}
             alt={`${profile.githubUser}'s GitHub contribution chart`}
             className="w-full min-w-[640px] h-auto"
             loading="lazy"
@@ -221,7 +227,7 @@ export default function GithubRepos() {
           <p className="text-sm text-muted">
             {error
               ? 'Commit log temporarily unavailable while GitHub API rate limit resets.'
-              : 'No recent public push commits found in the last 30 days.'}
+              : 'No public commits found in your repositories yet.'}
           </p>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-line bg-card">
@@ -236,7 +242,7 @@ export default function GithubRepos() {
               </thead>
               <tbody className="divide-y divide-line">
                 {commits.map(({ sha, repoName, message, date, url }) => (
-                  <tr key={sha} className="hover:bg-canvas/60 transition-colors">
+                  <tr key={`${repoName}-${sha}`} className="hover:bg-canvas/60 transition-colors">
                     <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
                       {repoName}
                     </td>

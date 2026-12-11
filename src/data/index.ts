@@ -2,7 +2,7 @@ export const profile = {
   name: 'Sophia Ysabel M. Juan',
   role: 'IT Student · Web Developer · Artist',
   school: 'Asia Pacific College',
-  tagline: 'I build friendly websites and draw the things I cannot code yet.',
+  tagline: 'Life without art is without meaning. :P',
   bio: [
     'I am a second-year Information Technology student at Asia Pacific College who loves turning ideas into interfaces people actually enjoy using.',
     'When I am not coding, I am sketching, doodling, or watching cat videos. Both habits shape how I design: clear layouts with a bit of personality.',
@@ -53,8 +53,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cat-sketches',
-    image:
-      'https://scontent-mnl3-1.xx.fbcdn.net/v/t39.30808-6/906474043_1132037266483308_3860143959926476256_n.avif?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeE6LUE42dpE2e0SiXAklXEES3lJWxTPoRJLeUlbFM-hEvKihTMwq45jkMWkilQv0JhEJUbKj3lXS67vaZV094Ub&_nc_ohc=zfAYVF2aCzkQ7kNvwEtfK3P&_nc_oc=AdpnRM6zFNXWbbu7YwmHyLuOchUcAH6xKDZybojn05HRjhIY2vHpllZAK1GheINN_luCyXj40y7OwExRURnfhvvw&_nc_zt=23&_nc_ht=scontent-mnl3-1.xx&_nc_gid=G6GY3dAQJ3rKmpH5kieoXQ&_nc_ss=7b3a8&oh=00_AQXGrrCtCKTepbTSv_gQ6xDxjvrJL49ozsMZQLX1dQ0n9g&oe=6B21C8E0',
+    image: 'images/projects/cat-sketches.png',
     title: 'Gray Cat Sketches',
     category: 'art',
     description: 'A digital character sketch study of a gray cat.',
@@ -63,8 +62,7 @@ export const projects: Project[] = [
   },
   {
     id: 'crying-hamster',
-    image:
-      'https://scontent-mnl3-2.xx.fbcdn.net/v/t39.30808-6/905351281_1130521266634908_7304614348993945575_n.avif?stp=dst-jpg_tt6&cstp=mx1200x1200&ctp=s1200x1200&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGnsJt5aMscMaJaSFH6dxggbxrNeT7I52NvGs15PsjnYw06WJHshWBGm193GQJVHJEo7ii_MZ0rgpUhkB2Pv0_9&_nc_ohc=kN03uiINF-oQ7kNvwF5W6vj&_nc_oc=AdplRWeP4LsC_jU5nKk4Pgjh4VeRrZwQc0we12Kdb_FXOZ9o80vyI_Ahni3GVXDKnjJ1rb4HXaO-5qDU5ZZPfavY&_nc_zt=23&_nc_ht=scontent-mnl3-2.xx&_nc_gid=u6idtp0ze79IeLGNPoaBVA&_nc_ss=7b3a8&oh=00_AQVOuQ4KxvE-yE2e6zEcpQ6tEcU9jZVC3cPmLJ_Y9U5tUg&oe=6B21C8A3',
+    image: 'images/projects/crying-hamster.jpg',
     title: 'Crying Hamster',
     category: 'art',
     description: 'A cute and expressive hamster character with a unique emotional design.',
@@ -87,68 +85,94 @@ export const projects: Project[] = [
 export interface Skill {
   id: string;
   name: string;
-  group: 'Frontend' | 'Tools' | 'Creative';
+  group: 'Languages' | 'Frontend' | 'Tools' | 'Creative';
   icon?: string;
 }
 
 export const skills: Skill[] = [
   {
     id: 's1',
+    name: 'Python',
+    group: 'Languages',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+  },
+  {
+    id: 's2',
+    name: 'JavaScript',
+    group: 'Languages',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+  },
+  {
+    id: 's3',
+    name: 'Java',
+    group: 'Languages',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+  },
+  {
+    id: 's4',
+    name: 'C++',
+    group: 'Languages',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg',
+  },
+  {
+    id: 's5',
     name: 'HTML',
     group: 'Frontend',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
   },
   {
-    id: 's2',
+    id: 's6',
     name: 'CSS',
     group: 'Frontend',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
   },
   {
-    id: 's3',
-    name: 'JavaScript',
-    group: 'Frontend',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
-  },
-  {
-    id: 's4',
+    id: 's7',
     name: 'React',
     group: 'Frontend',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
   },
   {
-    id: 's5',
+    id: 's8',
     name: 'Tailwind CSS',
     group: 'Frontend',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
   },
   {
-    id: 's6',
+    id: 's9',
     name: 'Git & GitHub',
     group: 'Tools',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
   },
   {
-    id: 's7',
+    id: 's10',
     name: 'Vite',
     group: 'Tools',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg',
   },
   {
-    id: 's8',
+    id: 's11',
     name: 'Figma',
     group: 'Tools',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg',
   },
   {
-    id: 's9',
-    name: 'Digital illustration',
+    id: 's12',
+    name: 'Sketching',
     group: 'Creative',
+    icon: '✏️',
   },
   {
-    id: 's10',
+    id: 's13',
+    name: 'Digital illustration',
+    group: 'Creative',
+    icon: '🎨',
+  },
+  {
+    id: 's14',
     name: 'Pixel art',
     group: 'Creative',
+    icon: '👾',
   },
 ];
 

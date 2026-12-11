@@ -1,56 +1,48 @@
-import { Code2, Wrench, Palette, Brush, Grid2x2 } from 'lucide-react';
-import { skills, Skill } from '../data';
-
-const GROUPS: Array<{
-  name: Skill['group'];
-  icon: typeof Code2;
-}> = [
-  { name: 'Frontend', icon: Code2 },
-  { name: 'Tools', icon: Wrench },
-  { name: 'Creative', icon: Palette },
-];
+import { skills } from '../data';
 
 export default function Skills() {
-  const renderCreativeIcon = (id: string) => {
-    if (id === 's9') return <Brush className="w-4 h-4 text-zinc-600 dark:text-zinc-300 shrink-0" />;
-    return <Grid2x2 className="w-4 h-4 text-zinc-600 dark:text-zinc-300 shrink-0" />;
-  };
+  const groups = ['Languages', 'Frontend', 'Tools', 'Creative'] as const;
 
   return (
-    <section id="skills" className="border-t border-line py-12">
-      <h2 className="font-pixel text-2xl">Skillset</h2>
+    <section className="border-t border-line py-12 space-y-6">
+      <div className="flex items-baseline justify-between">
+        <h2 className="font-pixel text-2xl">Skills & Craft</h2>
+        <span className="font-mono text-xs text-muted">Code + Art</span>
+      </div>
 
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {GROUPS.map(({ name: groupName, icon: GroupIcon }) => {
-          const groupSkills = skills.filter((s) => s.group === groupName);
+      <div className="grid gap-6 sm:grid-cols-2">
+        {groups.map((group) => {
+          const items = skills.filter((s) => s.group === group);
+          if (items.length === 0) return null;
 
           return (
-            <div key={groupName} className="space-y-3">
-              <h3 className="flex items-center gap-2 font-semibold text-sm text-zinc-900 dark:text-zinc-100">
-                <GroupIcon className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
-                <span>{groupName}</span>
+            <div key={group} className="space-y-2.5">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-muted">
+                {group}
               </h3>
-
-              <div className="flex flex-wrap gap-2.5">
-                {groupSkills.map(({ id, name, icon }) => (
-                  <span
+              <ul className="flex flex-wrap gap-2">
+                {items.map(({ id, name, icon }) => (
+                  <li
                     key={id}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-card font-mono text-xs text-zinc-800 dark:text-zinc-200 shadow-2xs hover:border-accent transition-colors"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-xs select-none"
                   >
-                    {icon ? (
-                      <img
-                        src={icon}
-                        alt={`${name} logo`}
-                        className="w-4 h-4 object-contain shrink-0"
-                        loading="lazy"
-                      />
-                    ) : (
-                      renderCreativeIcon(id)
-                    )}
+                    {icon &&
+                      (icon.startsWith('http') ? (
+                        <img
+                          src={icon}
+                          alt=""
+                          className="w-4 h-4 shrink-0"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="text-base leading-none" aria-hidden="true">
+                          {icon}
+                        </span>
+                      ))}
                     <span>{name}</span>
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           );
         })}

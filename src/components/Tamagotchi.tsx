@@ -7,14 +7,84 @@ interface PetStats {
   energy: number;
 }
 
+type Mood = 'sleep' | 'sad' | 'happy' | 'neutral';
+
 const DEFAULT_STATS: PetStats = {
   hunger: 80,
   happiness: 85,
   energy: 90,
 };
 
+function getKuromiArt(mood: Mood): string {
+  const eyes = {
+    neutral: '⠀⠀⠀⠀⠈⣧⠀⣏⠀⢸⣿⠏⠀⠀⢀⣀⠀⠀⠀⢿⡿⠀⠈⡇⢠⠏⠀⠀⠀⠀',
+    happy:   '⠀⠀⠀⠀⠈⣧⠀⣏⠀⣠⣿⣄⠀⠀⢀⣀⠀⠀⢀⣿⣄⠀⠀⡇⢠⠏⠀⠀⠀⠀',
+    sad:     '⠀⠀⠀⠀⠈⣧⠀⣏⠀⢸⣿⠏⠀⠀⢀⣀⠀⠀⠀⢿⡿⠀⠈⡇⢠⠏⠀⠀⠀⠀',
+    sleep:   '⠀⠀⠀⠀⠈⣧⠀⣏⠀⠤⠤⠄⠀⠀⢀⣀⠀⠀⠀⠤⠤⠄⠀⡇⢠⠏⠀⠀⠀⠀',
+  }[mood];
+
+  const mouth = {
+    neutral: '⠀⠀⠀⠀⠀⠈⠳⣿⡀⠀⠀⠀⠀⠀⢌⣂⠅⠀⠀⠀⠀⢀⣼⡶⠋⠀⠀⠀⠀⠀',
+    happy:   '⠀⠀⠀⠀⠀⠈⠳⣿⡀⠀⠀⠀⠀⠀⠳⠴⠃⠀⠀⠀⠀⢀⣼⡶⠋⠀⠀⠀⠀⠀',
+    sad:     '⠀⠀⠀⠀⠀⠈⠳⣿⡀⠀⠂⠀⠀⠀⡰⢲⠀⠀⠀⠂⠀⢀⣼⡶⠋⠀⠀⠀⠀⠀',
+    sleep:   '⠀⠀⠀⠀⠀⠈⠳⣿⡀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀⠀⠀⢀⣼⡶⠋⠀⠀⠀⠀⠀',
+  }[mood];
+
+  return [
+    '⡤⠲⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⢑',
+    '⠑⢲⠷⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠶⠚⡟⠉',
+    '⠀⠸⡇⠀⠈⠙⠲⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠴⠚⠉⠀⠀⠀⡇⠀',
+    '⠀⠀⡇⠀⠀⠀⠀⠀⠈⠙⣲⣀⠄⠠⠄⠒⠢⠤⠠⢴⠋⠁⠀⠀⠀⠀⠀⢸⠇⠀',
+    '⠀⠀⣧⠀⠀⠀⠀⠀⣀⠏⠀⠀⠀⠀⠀⠀⢀⠀⠀⠈⠉⢳⡀⠀⠀⠀⠀⢸⠀⠀',
+    '⠀⠀⢸⠀⠀⠀⣠⣾⠀⠀⠀⣂⡠⠤⢤⣤⠬⠤⢄⣰⠀⠀⠈⣷⡀⠀⠀⡾⠀⠀',
+    '⠀⠀⠸⢦⣀⣼⠋⢏⢀⡜⠊⠁⢠⣾⣿⣿⣿⣦⠀⠈⠑⠶⡀⣹⠹⡦⠖⠃⠀⠀',
+    '⠀⠀⠀⠀⢸⠃⠀⠀⠉⠀⠀⠀⠸⣁⣼⣿⣇⡸⠀⠀⠀⠀⠈⠁⠀⢻⡀⠀⠀⠀',
+    '⠀⠀⠀⠀⣾⠀⠀⠀⣠⡴⠒⠉⠓⠲⢼⣈⠯⠒⠋⠙⠲⣄⠀⠀⠀⢸⡇⠀⠀⠀',
+    '⠀⠀⠀⠀⢹⠀⠀⣰⠋⢲⣤⡀⠀⠀⠀⠀⠀⠀⠀⣠⣴⠋⢳⠀⠀⢸⠃⠀⠀⠀',
+    eyes,
+    mouth,
+    '⠀⠀⠀⠀⠀⢀⡀⣀⠽⠓⠲⠤⢤⣤⣤⣤⣤⣤⡤⠤⠶⢯⡁⠀⠀⠀⠀⠀⠀⠀',
+    '⠀⠀⠀⠀⠀⠣⠸⠛⠒⠒⢲⡀⠀⣀⡤⠦⣄⠀⢠⠖⠒⠒⠻⣀⠇⠀⠀⠀⠀⠀',
+    '⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢔⢑⠋⠁⠀⠀⠀⢹⠉⡂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+  ].join('\n');
+}
+
+function getHelloKittyArt(mood: Mood): string {
+  const eyesAndNose = {
+    neutral: '⠀⠀⠈⣷⣀⡀⠀⠘⠿⠇⠀⠀⠀⢀⣀⣀⠀⠀⠀⠀⠿⠟⠀⠀⠀⠲⣾⠦⢤⠀',
+    happy:   '⠀⠀⠈⣷⣀⡀⠀⣠⠶⣄⠀⠀⠀⢀⣀⣀⠀⠀⠀⣠⠶⣄⠀⠀⠀⠲⣾⠦⢤⠀',
+    sad:     '⠀⠀⠈⣷⣀⡀⠀⠘⠿⠇⠀⠀⠀⢀⣀⣀⠀⠀⠀⠀⠿⠟⠀⠀⠀⠲⣾⠦⢤⠀',
+    sleep:   '⠀⠀⠈⣷⣀⡀⠀⠒⠒⠒⠀⠀⠀⢀⣀⣀⠀⠀⠀⠒⠒⠒⠀⠀⠀⠲⣾⠦⢤⠀',
+  }[mood];
+
+  const cheeksAndMouth = {
+    neutral: '⠀⠀⠋⠙⣧⣀⡀⠀⠀⠀⠀⠀⠀⠘⠦⠼⠃⠀⠀⠀⠀⠀⠀⠀⢤⣼⣏⠀⠀⠀',
+    happy:   '⠀⠀⠋⠙⣧⣀⡀⠀⠒⠒⠀⠀⠀⠘⠦⠼⠃⠀⠀⠀⠒⠒⠀⠀⢤⣼⣏⠀⠀⠀',
+    sad:     '⠀⠀⠋⠙⣧⣀⡀⠀⠠⠄⠀⠀⠀⢀⡤⢤⡀⠀⠀⠀⠠⠄⠀⠀⢤⣼⣏⠀⠀⠀',
+    sleep:   '⠀⠀⠋⠙⣧⣀⡀⠀⠀⠀⠀⠀⠀⢀⣀⣀⠀⠀⠀⠀⠀⠀⠀⢤⣼⣏⠀⠀⠀',
+  }[mood];
+
+  return [
+    '⠀⠀⠀⠀⢀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⣠⠾⠛⠶⣄⢀⣠⣤⠴⢦⡀⠀⠀⠀⠀',
+    '⠀⠀⠀⢠⡿⠉⠉⠉⠛⠶⠶⠖⠒⠒⣾⠋⠀⢀⣀⣙⣯⡁⠀⠀⠀⣿⠀⠀⠀⠀',
+    '⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⢸⡏⠀⠀⢯⣼⠋⠉⠙⢶⠞⠛⠻⣆⠀⠀⠀',
+    '⠀⠀⠀⢸⣧⠆⠀⠀⠀⠀⠀⠀⠀⠀⠻⣦⣤⡤⢿⡀⠀⢀⣼⣷⠀⠀⣽⠀⠀⠀',
+    '⠀⠀⠀⣼⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⢏⡉⠁⣠⡾⣇⠀⠀⠀',
+    '⠀⠀⢰⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠋⠉⠀⢻⡀⠀⠀',
+    '⣀⣠⣼⣧⣤⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠐⠖⢻⡟⠓⠒',
+    eyesAndNose,
+    cheeksAndMouth,
+    '⠀⠀⢀⠴⠚⠻⢧⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⠞⠉⠉⠓⠀⠀',
+    '⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠶⠶⠶⣶⣤⣴⡶⠶⠶⠟⠛⠉⠀⠀⠀⠀⠀⠀⠀',
+  ].join('\n');
+}
+
 export default function Tamagotchi() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    document.documentElement.classList.contains('dark')
+  );
 
   const [stats, setStats] = useState<PetStats>(() => {
     try {
@@ -25,13 +95,36 @@ export default function Tamagotchi() {
     }
   });
 
-  const [actionText, setActionText] = useState('Ready to code & sketch!');
+  const [actionText, setActionText] = useState<string>(() =>
+    document.documentElement.classList.contains('dark')
+      ? 'Plotting mischief & coding!'
+      : 'Ready to bake & sketch!'
+  );
   const [isSleeping, setIsSleeping] = useState(false);
+
+  // Watch for light/dark mode toggle changes on <html>
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const darkActive = document.documentElement.classList.contains('dark');
+      setIsDark(darkActive);
+      setActionText(
+        darkActive ? 'Switched to Kuromi mode!' : 'Switched to Hello Kitty mode!'
+      );
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('ysa-tamagotchi-stats', JSON.stringify(stats));
   }, [stats]);
 
+  // Passive stat tick every 3 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setStats((prev) => ({
@@ -59,13 +152,17 @@ export default function Tamagotchi() {
   const clamp = (val: number) => Math.min(100, Math.max(0, val));
 
   const handleFeed = () => {
-    if (isSleeping) return setActionText('Shh... kitty is sleeping!');
+    if (isSleeping) return setActionText('Shh... sleeping!');
     setStats((prev) => ({
       ...prev,
       hunger: clamp(prev.hunger + 15),
       energy: clamp(prev.energy + 5),
     }));
-    setActionText('Nom nom! Ate a crunchy fish treat.');
+    setActionText(
+      isDark
+        ? 'Munched on pickled shallots!'
+        : 'Nom nom! Ate a warm apple pie.'
+    );
   };
 
   const handlePet = () => {
@@ -74,42 +171,44 @@ export default function Tamagotchi() {
       ...prev,
       happiness: clamp(prev.happiness + 15),
     }));
-    setActionText('Purrrr~ Happiness increased!');
+    setActionText(
+      isDark ? 'Hmph! Fine, I like headpats...' : 'Purrrr~ Bow straightened!'
+    );
   };
 
   const handlePlay = () => {
-    if (isSleeping) return setActionText('Wake kitty up first to play!');
-    if (stats.energy < 15) return setActionText('Too tired to play! Needs a nap.');
+    if (isSleeping) return setActionText('Wake up first to play!');
+    if (stats.energy < 15) return setActionText('Too tired! Needs a nap.');
     setStats((prev) => ({
       ...prev,
       hunger: clamp(prev.hunger - 10),
       happiness: clamp(prev.happiness + 20),
       energy: clamp(prev.energy - 15),
     }));
-    setActionText('Chased a yarn ball across the screen!');
+    setActionText(
+      isDark ? 'Wrote in the Kuromi Note!' : 'Played piano & drew sketches!'
+    );
   };
 
   const toggleSleep = () => {
     setIsSleeping((prev) => {
       const next = !prev;
-      setActionText(next ? 'Zzz... Recharging energy.' : 'Woke up refreshed!');
+      setActionText(
+        next ? 'Zzz... Recharging energy.' : 'Woke up refreshed!'
+      );
       return next;
     });
   };
 
-  const getCatFace = () => {
-    if (isSleeping) {
-      return ['   /\\_/\\   zZ', '  ( -.- ) z  ', '   > ~ <     '];
-    }
-    if (stats.hunger < 30 || stats.happiness < 30) {
-      return ['   /\\_/\\   ', '  ( T_T )  ', '   > ^ <   '];
-    }
-    if (stats.happiness >= 85) {
-      return ['   /\\_/\\   ', '  ( ^.^ )  ', '   > w <   '];
-    }
-    return ['   /\\_/\\   ', '  ( o.o )  ', '   > ^ <   '];
+  const getMood = (): Mood => {
+    if (isSleeping) return 'sleep';
+    if (stats.hunger < 30 || stats.happiness < 30) return 'sad';
+    if (stats.happiness >= 85) return 'happy';
+    return 'neutral';
   };
 
+  const currentMood = getMood();
+  const sysTitle = isDark ? 'KUROMI.SYS' : 'KITTY.SYS';
   const needsAttention = stats.hunger < 30 || stats.happiness < 30;
 
   const statBars = [
@@ -118,13 +217,13 @@ export default function Tamagotchi() {
     { label: 'ENERGY', value: stats.energy },
   ];
 
-  // Minimized Floating Launcher Button (Desktop & Mobile)
+  // Minimized Floating Launcher Button
   if (!isOpen) {
     return (
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Open Gray Cat Tamagotchi"
+        aria-label={`Open ${sysTitle} Tamagotchi`}
         className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full border-2 border-line bg-card px-4 py-2.5 shadow-lg hover:border-accent hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer select-none"
       >
         <span className="relative flex items-center justify-center">
@@ -136,15 +235,14 @@ export default function Tamagotchi() {
             </span>
           )}
         </span>
-        <span className="font-pixel text-xs">GRAY_CAT.SYS</span>
+        <span className="font-pixel text-xs">{sysTitle}</span>
       </button>
     );
   }
 
-  // Open Pop-up Window (Centered Modal on Mobile, Floating Corner Card on Desktop)
+  // Open Pop-up Window
   return (
     <>
-      {/* Mobile backdrop overlay (tap outside to close on small screens) */}
       <div
         onClick={() => setIsOpen(false)}
         className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs sm:hidden"
@@ -153,14 +251,14 @@ export default function Tamagotchi() {
 
       <div
         role="dialog"
-        aria-label="Gray Cat Tamagotchi"
+        aria-label={`${sysTitle} Tamagotchi`}
         className="fixed z-50 inset-x-4 top-1/2 -translate-y-1/2 sm:inset-auto sm:bottom-6 sm:right-6 sm:translate-y-0 sm:w-80 rounded-2xl border-2 border-line bg-card p-4 shadow-2xl select-none"
       >
-        {/* Top Window Bar with Close Button */}
+        {/* Top Window Bar */}
         <div className="flex items-center justify-between text-xs font-pixel text-muted mb-3">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            <span>GRAY_CAT.SYS</span>
+            <span>{sysTitle}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -177,17 +275,30 @@ export default function Tamagotchi() {
         </div>
 
         {/* LCD Screen */}
-        <div className="rounded-xl border border-line bg-canvas p-4 flex flex-col items-center justify-center text-center">
-          <pre className="font-pixel text-2xl leading-tight">
-            {getCatFace().join('\n')}
-          </pre>
+        <div className="rounded-xl border border-line bg-canvas p-3.5 flex flex-col items-center justify-center text-center">
+          <div className="relative flex items-center justify-center py-1">
+            <pre
+              className={`font-mono text-[7px] sm:text-[7.5px] leading-[1.05] tracking-normal whitespace-pre transition-opacity duration-300 ${
+                isSleeping ? 'opacity-70' : 'opacity-100'
+              }`}
+            >
+              {isDark
+                ? getKuromiArt(currentMood)
+                : getHelloKittyArt(currentMood)}
+            </pre>
+            {isSleeping && (
+              <span className="absolute -top-0.5 right-0 font-pixel text-[10px] text-accent animate-pulse">
+                zZ
+              </span>
+            )}
+          </div>
 
-          <p className="font-pixel text-xs text-muted mt-2.5 min-h-[1.25rem]">
+          <p className="font-pixel text-[11px] text-muted mt-2 min-h-[1rem]">
             {actionText}
           </p>
 
           {/* Stat Bars */}
-          <div className="w-full grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-line">
+          <div className="w-full grid grid-cols-3 gap-2 mt-2.5 pt-2.5 border-t border-line">
             {statBars.map(({ label, value }) => (
               <div key={label} className="space-y-1">
                 <div className="flex justify-between font-pixel text-[10px] text-muted">

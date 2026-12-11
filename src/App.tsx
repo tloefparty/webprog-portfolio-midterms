@@ -1,38 +1,40 @@
-import { useState, useEffect } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Tamagotchi from "./components/Tamagotchi";
+
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Skills />
+    </>
+  );
+}
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    return saved ? saved === 'dark' : false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('portfolio-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('portfolio-theme', 'light');
-    }
-  }, [darkMode]);
-
+  const { theme, toggle } = useTheme();
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 py-12">
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
+    <div className="flex min-h-screen flex-col">
+      <Navbar theme={theme} onToggleTheme={toggle} />
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </main>
       <Footer />
+      <Tamagotchi />
     </div>
   );
 }

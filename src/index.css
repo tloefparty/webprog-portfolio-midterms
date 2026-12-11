@@ -14,6 +14,7 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 .dark {
+  color-scheme: dark;
   --color-canvas: #15161d;
   --color-foreground: #eceef5;
   --color-card: #1f2029;

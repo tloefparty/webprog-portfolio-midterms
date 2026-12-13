@@ -7,24 +7,44 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
-  const { title, category, description, tags, emoji, image } = project;
   return (
-    <li>
+    <li className="break-inside-avoid">
       <button
+        type="button"
         onClick={() => onOpen(project)}
-        className="flex h-full w-full flex-col rounded-lg border border-line bg-card p-5 text-left hover:border-accent"
+        className="group w-full text-left rounded-xl border border-line bg-card overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-md cursor-pointer"
       >
-        <ProjectImage image={image} emoji={emoji} title={title} className="h-36 rounded-md" />
-        <span className="mt-4 font-semibold">{title}</span>
-        <span className="font-mono text-xs text-muted">{category}</span>
-        <span className="mt-2 line-clamp-2 text-sm text-muted">{description}</span>
-        <span className="mt-3 flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <span key={tag} className="rounded border border-line px-2 py-0.5 font-mono text-xs">
-              {tag}
+        <ProjectImage
+          src={project.image}
+          alt={project.title}
+          emoji={project.emoji}
+          fitMode="card"
+          className="w-full border-b border-line"
+        />
+
+        <div className="p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold text-base group-hover:text-accent transition-colors">
+              {project.title}
+            </h3>
+            <span className="font-mono text-[11px] uppercase px-2 py-0.5 rounded-md border border-line bg-canvas text-muted shrink-0">
+              {project.category}
             </span>
-          ))}
-        </span>
+          </div>
+
+          <p className="text-sm text-muted line-clamp-3">{project.description}</p>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-canvas text-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
       </button>
     </li>
   );

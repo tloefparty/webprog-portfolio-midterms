@@ -34,8 +34,10 @@ export default function Projects() {
                 key={c}
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
-                className={`rounded-md border px-4 py-2 text-sm font-semibold capitalize ${
-                  category === c ? 'border-accent bg-accent text-canvas' : 'border-line hover:border-accent'
+                className={`rounded-md border px-4 py-2 text-sm font-semibold capitalize transition-colors cursor-pointer ${
+                  category === c
+                    ? 'border-accent bg-accent text-canvas'
+                    : 'border-line hover:border-accent'
                 }`}
               >
                 {c}
@@ -48,14 +50,14 @@ export default function Projects() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by title or tag"
             aria-label="Search projects"
-            className="w-full rounded-md border border-line bg-card px-3 py-2 sm:w-64"
+            className="w-full rounded-md border border-line bg-card px-3 py-2 text-sm focus:outline-none focus:border-accent transition-colors sm:w-64"
           />
         </div>
 
         {visible.length === 0 ? (
           <p className="mt-8 text-muted">No projects match. Try a different tag or clear the search.</p>
         ) : (
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {visible.map((project) => (
               <ProjectCard key={project.id} project={project} onOpen={setSelected} />
             ))}

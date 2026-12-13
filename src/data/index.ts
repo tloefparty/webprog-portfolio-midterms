@@ -2,7 +2,7 @@ export const profile = {
   name: 'Sophia Ysabel M. Juan',
   role: 'IT Student · Web Developer · Artist',
   school: 'Asia Pacific College',
-  tagline: 'Life without art is without meaning. :P',
+  tagline: 'I build friendly websites and draw the things I cannot code yet.',
   bio: [
     'I am a second-year Information Technology student at Asia Pacific College who loves turning ideas into interfaces people actually enjoy using.',
     'When I am not coding, I am sketching, doodling, or watching cat videos. Both habits shape how I design: clear layouts with a bit of personality.',
@@ -52,6 +52,17 @@ export const projects: Project[] = [
     repo: 'https://github.com/tloefparty/TaskPom',
   },
   {
+    id: 'struck',
+    image: 'images/projects/struck.png',
+    title: 'Struck',
+    category: 'coding',
+    description:
+      'A Python-based smart inventory and rucksack management application designed for actionable planning. Aligned with UN Sustainable Development Goal 12 (SDG 12): Responsible Consumption and Production, the system tracks item lifecycles to reduce waste and prevent emergency over-buying.',
+    tags: ['Python', 'Inventory', 'SDG 12'],
+    emoji: '🎒',
+    repo: 'https://github.com/tloefparty/Struck',
+  },
+  {
     id: 'cat-sketches',
     image: 'images/projects/cat-sketches.png',
     title: 'Gray Cat Sketches',
@@ -79,6 +90,16 @@ export const projects: Project[] = [
     tags: ['Canva', 'Graphic Design', 'Branding'],
     emoji: '🎨',
     link: 'https://www.facebook.com/share/p/19hgWZWBAx/',
+  },
+  {
+    id: 'kpop-edit',
+    image: 'images/projects/kpop-edit.png',
+    title: 'K-pop Edit',
+    category: 'art',
+    description: 'An edit for different K-pop groups for fun.',
+    tags: ['Video Editing', 'K-pop', 'Creative'],
+    emoji: '🎶',
+    link: 'https://www.facebook.com/share/p/1LHKHC9M72/',
   },
 ];
 

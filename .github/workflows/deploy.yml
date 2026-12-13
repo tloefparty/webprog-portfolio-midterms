@@ -31,10 +31,9 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
-      - name: Add SPA fallback and CNAME
+      - name: Add SPA fallback
         run: |
           cp dist/index.html dist/404.html
-          echo "symjuan.buzz" > dist/CNAME
           touch dist/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

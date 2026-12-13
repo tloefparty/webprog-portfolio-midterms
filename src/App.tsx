@@ -1,5 +1,4 @@
 import { Route, Routes } from 'react-router-dom';
-import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -20,10 +19,9 @@ function Home() {
 }
 
 export default function App() {
-  const { theme, toggle } = useTheme();
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar theme={theme} onToggleTheme={toggle} />
+      <Navbar />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6">
         <Routes>
           <Route path="/" element={<Home />} />

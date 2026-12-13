@@ -121,7 +121,9 @@ export default function Tamagotchi() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('ysa-tamagotchi-stats', JSON.stringify(stats));
+    try {
+      localStorage.setItem('ysa-tamagotchi-stats', JSON.stringify(stats));
+    } catch {}
   }, [stats]);
 
   // Passive stat tick every 3 seconds

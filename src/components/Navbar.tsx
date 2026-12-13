@@ -9,10 +9,8 @@ export default function Navbar() {
     try {
       const saved = localStorage.getItem('ysa-theme');
       if (saved) return saved === 'dark';
-      return document.documentElement.classList.contains('dark');
-    } catch {
-      return false;
-    }
+    } catch {}
+    return document.documentElement.classList.contains('dark');
   });
 
   const location = useLocation();
@@ -20,13 +18,10 @@ export default function Navbar() {
   // Apply dark/light class to <html> and save preference
   useEffect(() => {
     const root = document.documentElement;
-    if (dark) {
-      root.classList.add('dark');
-      localStorage.setItem('ysa-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('ysa-theme', 'light');
-    }
+    root.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('ysa-theme', dark ? 'dark' : 'light');
+    } catch {}
   }, [dark]);
 
   // Automatically close mobile drawer when route changes
